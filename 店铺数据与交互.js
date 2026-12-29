@@ -191,7 +191,7 @@ const PRODUCTS = [
    ========================================================= */
 const state = {
   view: "home", // home | category | custom | cart | profile | detail | checkout
-  prevView: "home",
+  history: [],
   filter: "全部",
   searchOpen: false,
   searchQuery: "",
@@ -299,9 +299,13 @@ function getCartCount() {
   return state.cart.reduce((sum, item) => sum + item.qty, 0);
 }
 
+const TOP_TABS = ["home", "category", "custom", "cart", "profile"];
+
 function navigate(nextView, opts = {}) {
-  if (nextView !== state.view) {
-    state.prevView = state.view;
+  if (TOP_TABS.includes(nextView)) {
+    state.history = [];
+  } else if (nextView !== state.view && !opts.isBack) {
+    state.history.push(state.view);
   }
   state.view = nextView;
   if (opts.productId) {
@@ -317,6 +321,11 @@ function navigate(nextView, opts = {}) {
   }
   render();
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function goBack() {
+  const target = state.history.pop() || "home";
+  navigate(target, { isBack: true });
 }
 
 function toggleLike(productId) {
@@ -369,7 +378,7 @@ function renderHeader() {
       <span class="brand-title">${SHOP_CONFIG.shopName} · 宝贝详情</span>
       <button type="button" class="icon-circle-btn ${liked ? "is-liked" : ""}" id="btn-detail-like" aria-label="收藏宝贝">${ICONS.heart(liked)}</button>
     `;
-    document.getElementById("btn-back").onclick = () => navigate(state.prevView === "detail" ? "home" : state.prevView);
+    document.getElementById("btn-back").onclick = () => goBack();
     document.getElementById("btn-detail-like").onclick = () => toggleLike(product.id);
     return;
   }
@@ -380,7 +389,7 @@ function renderHeader() {
       <span class="brand-title">${SHOP_CONFIG.shopName} · 微信下单</span>
       <span style="width:38px"></span>
     `;
-    document.getElementById("btn-back").onclick = () => navigate(state.prevView === "checkout" ? "home" : state.prevView);
+    document.getElementById("btn-back").onclick = () => goBack();
     return;
   }
 
