@@ -1,55 +1,36 @@
 /* =========================================================
-   Joy的手作工坊 — Cozy Felt Atelier 设计系统
-   来源：Stitch DESIGN.md（温柔奶油燕麦 + 温润奶茶 + 柔和杏粉）
+   Joy 的手作工坊 — 独立羊毛毡画廊作品集（Kyoto Atelier Monograph）
+   桌面端 1280px 建筑级不对称画册布局 + 移动端自适应优雅折叠
+   温润竹尾棉白纸 #F8F4EC × 深松墨炭 #1E2C26 × 孔版柿红 #C2492F
    ========================================================= */
 
 :root {
-  /* 品牌与语义色彩 */
-  --primary: #724A33;
-  --on-primary: #FFFFFF;
-  --primary-container: #8D6249;
-  --on-primary-container: #FFEAE0;
+  /* 天然艺术纸与亚麻色阶 */
+  --paper: #F8F4EC;            /* 温润棉白纸主画布 */
+  --linen: #ECE3D3;            /* 暖亚麻展区色带 */
+  --tint: #F2ECE0;             /* 内页浅棉纸底 */
 
-  --secondary: #8D4D35;
-  --on-secondary: #FFFFFF;
-  --secondary-container: #FFEDE8;
-  --on-secondary-container: #783C26;
+  /* 印墨与高对比文字体系 */
+  --pine: #1E2C26;             /* 主印墨：深松烟炭（柔和且具东方辨识度） */
+  --pine-hover: #2E4239;
+  --ink-body: #46504B;         /* 高对比正文色（> 7.5:1） */
+  --ink-meta: #6C7570;         /* 清晰辅文色（WCAG AA） */
+  --vermilion: #C2492F;        /* 孔版柿红朱印（唯一强调色） */
+  --vermilion-hover: #9E3721;
 
-  --tertiary: #774644;
-  --tertiary-container: #FFEDEB;
-  --on-tertiary-container: #693938;
+  /* 极克制辅助线 */
+  --rule: rgba(30, 44, 38, 0.12);
+  --rule-swatch: rgba(30, 44, 38, 0.34);
 
-  --accent: #D48C70;
+  /* 字体层级 */
+  --font-en: "EB Garamond", "Noto Serif SC", Georgia, serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-num: "DM Sans", "Noto Sans SC", sans-serif;
 
-  /* 表面与中性色 */
-  --backdrop: #F3ECE2;
-  --surface: #FDF9F3;
-  --surface-lowest: #FFFFFF;
-  --surface-low: #F7F3ED;
-  --surface-container: #F1EDE7;
-  --surface-high: #EBE8E2;
-
-  --on-surface: #392E28;
-  --on-surface-variant: #51443E;
-  --outline: #83746D;
-  --outline-variant: #D5C3BA;
-
-  /* 字体 */
-  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-display: "Quicksand", "Nunito", "Noto Sans SC", sans-serif;
-
-  /* 间距与圆角 */
-  --page-margin: 16px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-full: 9999px;
-
-  /* 柔和阴影 */
-  --shadow-card: 0 2px 10px rgba(114, 74, 51, 0.06);
-  --shadow-soft: 0 6px 20px rgba(114, 74, 51, 0.08);
-  --shadow-shell: 0 12px 40px rgba(57, 46, 40, 0.10);
+  /* 全局容器与节奏 */
+  --max-w: 1200px;
+  --gutter: 48px;
 }
 
 *,
@@ -62,12 +43,13 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--backdrop);
-  color: var(--on-surface);
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.5;
+  background-color: var(--paper);
+  color: var(--pine);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -92,531 +74,648 @@ button {
   display: none !important;
 }
 
-/* 移动端容器（桌面端居中呈现精致手机画框） */
-.app-shell {
+/* 全幅手工棉纸画布（极微弱天然纸纤维底噪） */
+.site-canvas {
   min-height: 100vh;
-  max-width: 430px;
-  margin: 0 auto;
-  background-color: var(--surface);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.026'/%3E%3C/svg%3E");
   display: flex;
   flex-direction: column;
-  position: relative;
-  box-shadow: var(--shadow-shell);
 }
 
-/* 顶部栏 */
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(253, 249, 243, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--outline-variant);
-  padding: 10px var(--page-margin);
-  display: flex;
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* =========================================================
+   等高对齐数字价格与羊毛色卡圆点
+   ========================================================= */
+.price-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--pine);
+  line-height: 1;
+}
+
+.price-wrap .yen {
+  font-family: var(--font-sans);
+  font-size: 0.7em;
+  font-weight: 500;
+  color: var(--ink-body);
+  margin-right: 2px;
+}
+
+.price-wrap .amount {
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.015em;
+}
+
+.price-wrap .suffix {
+  font-family: var(--font-sans);
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--ink-body);
+  margin-left: 4px;
+}
+
+/* 真实羊毛配色色卡（每件作品的专属织物指纹） */
+.wool-swatches {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
 
-.brand-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.brand-logo {
-  width: 42px;
-  height: 42px;
+.wool-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-swatch);
+  box-shadow: inset 0 1px 1.5px rgba(30, 44, 38, 0.14);
   flex-shrink: 0;
 }
 
-.brand-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--on-surface);
-  line-height: 1.25;
-}
-
-.brand-sub {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--on-surface-variant);
-}
-
-.icon-circle-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-full);
-  background-color: var(--surface-container);
-  color: var(--on-surface);
+/* =========================================================
+   全站严格统一的 2 种交互形态（零 1px 线框方盒！）
+   1. 深松墨微柔和实心主钮（3px 极微倒角，如温润手作印章木块）
+   2. 无框柿红画册边注动作（加入购物袋 / 复制微信号）
+   ========================================================= */
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  transition: background-color 150ms ease, transform 150ms ease;
+  gap: 8px;
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 3px;
+  background: var(--pine);
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  transition: background-color 150ms ease, transform 120ms ease;
 }
 
-.icon-circle-btn:hover {
-  background-color: var(--surface-high);
+.btn-primary:hover {
+  background: var(--pine-hover);
 }
 
-.icon-circle-btn:active {
-  transform: scale(0.95);
+.btn-primary:active {
+  transform: translateY(1px);
 }
 
-.icon-circle-btn.is-liked {
-  color: var(--secondary);
-  background-color: var(--secondary-container);
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 3px;
+  background: var(--linen);
+  color: var(--pine);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  transition: background-color 150ms ease;
 }
 
-.icon-sm {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
+.btn-soft:hover {
+  background: #E2D7C3;
 }
 
-.icon-md {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
+.btn-full {
+  width: 100%;
 }
 
-/* 搜索抽屉 */
-.search-drawer {
-  padding: 10px var(--page-margin);
-  background: var(--surface);
-  border-bottom: 1px solid var(--outline-variant);
+/* 无框柿红边注动作（像在实体作品志页边做一枚温和记号） */
+.ink-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+  padding: 4px 0 3px;
+  border-bottom: 1px solid rgba(194, 73, 47, 0.42);
+  transition: color 140ms ease, border-color 140ms ease;
 }
 
-.search-input-wrap {
+.ink-action:hover {
+  color: var(--vermilion-hover);
+  border-color: var(--vermilion-hover);
+}
+
+.ink-action-muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink-body);
+  padding: 4px 0 3px;
+  border-bottom: 1px solid var(--rule);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.ink-action-muted:hover {
+  color: var(--pine);
+  border-color: var(--pine);
+}
+
+/* =========================================================
+   顶部刊头（极度克制的画廊导航）
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(248, 244, 236, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  height: 70px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--surface-lowest);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-full);
-  padding: 8px 14px;
-  color: var(--on-surface-variant);
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.search-input-wrap input {
-  flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--on-surface);
-  font-size: 14px;
+.brand-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
 }
 
-.text-btn {
-  font-size: 12px;
-  color: var(--primary);
+/* 全页唯一一枚「手作」朱印，置顶建立鲜明品牌印记 */
+.craft-hanko {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-wordmark {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--pine);
+  line-height: 1.2;
+}
+
+.brand-en {
+  font-family: var(--font-en);
+  font-size: 20px;
   font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-right: 5px;
 }
 
-/* 主体内容区 */
-.app-main {
-  flex: 1;
-  padding: 14px var(--page-margin) 96px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-body);
+  transition: color 140ms ease;
+}
+
+.nav-link:hover {
+  color: var(--pine);
+}
+
+.bag-count {
+  font-family: var(--font-num);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vermilion);
+  margin-left: 4px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-body);
+}
+
+.icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* =========================================================
+   ACT I：建筑感 5:7 封面首屏（先立情绪与手作温度，再自然落到主推作品）
+   ========================================================= */
+.cover-spread {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  min-height: 620px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cover-left {
+  padding: 58px 52px 54px var(--gutter);
+  max-width: 560px;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.cover-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kicker-vermilion {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--vermilion);
+}
+
+.cover-display {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--pine);
+  line-height: 1.26;
+}
+
+.cover-manifesto {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-body);
+  line-height: 1.9;
+  max-width: 24em;
+}
+
+/* 首屏左下角：自然承接右侧主推焦糖小熊 */
+.cover-featured-plaque {
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.featured-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.featured-label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--ink-meta);
+}
+
+.featured-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+}
+
+.featured-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-body);
+}
+
+.featured-cta-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 首屏右侧：全高全出血 0px 焦糖小熊主视觉 */
+.cover-right-plate {
+  position: relative;
+  overflow: hidden;
+  background: var(--linen);
+  cursor: pointer;
+}
+
+.cover-right-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 48%;
+  transform: scale(1.06);
+  transition: transform 600ms ease;
+}
+
+.cover-right-plate:hover img {
+  transform: scale(1.085);
+}
+
+/* =========================================================
+   ACT II：本月现货 — 7:5 → 5:7 错落艺术画册展陈
+   全站统一 0px 照片裁切 · 暖光色温调校统一 · 羊毛色卡指纹
+   ========================================================= */
+.gallery-chapter {
+  padding: 96px 0 112px;
+}
+
+.chapter-intro-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 64px;
+}
+
+.chapter-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--pine);
+  line-height: 1.2;
+}
+
+.chapter-subtitle {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ink-meta);
+}
+
+.artbook-spreads {
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+
+.spread-row-a {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.spread-row-b {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.offset-down-lg {
+  margin-top: 84px;
+}
+
+.offset-down-sm {
+  margin-top: 48px;
+}
+
+.work-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  cursor: pointer;
+}
+
+.photo-frame {
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 480ms ease;
+}
+
+.work-plate:hover .photo-frame img {
+  transform: scale(1.025);
+}
+
+.ratio-bunny { aspect-ratio: 4 / 3; }
+.ratio-cat   { aspect-ratio: 4 / 4.7; }
+.ratio-corgi { aspect-ratio: 4 / 4.5; }
+.ratio-sheep { aspect-ratio: 16 / 10.4; }
+
+/* 精准暖光校色：让手持草莓兔兔的冷白窗纱与全站温暖午后光线完美同频 */
+.warm-grade-bunny {
+  object-position: center 44%;
+  filter: sepia(0.11) saturate(1.05) contrast(0.99) brightness(0.985);
+}
+
+.crop-sheep {
+  object-position: 50% 48%;
+  transform: scale(1.08);
+}
+
+.work-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.work-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--pine);
+}
+
+.work-desc {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-body);
+  line-height: 1.75;
+}
+
+.work-buy-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* =========================================================
+   ACT III：暖亚麻全宽「毛孩子来图定制」7:5 大画幅双栏展区
+   ========================================================= */
+.custom-section {
+  background: var(--linen);
+  padding: 96px 0;
+  cursor: pointer;
+}
+
+.custom-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.custom-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.custom-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.custom-copy-col {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-/* 通用卡片与徽章 */
-.card {
-  background: var(--surface-lowest);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+.custom-headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+  line-height: 1.32;
 }
 
-.card-padded {
-  padding: 16px;
-}
-
-.card-warm {
-  background: var(--secondary-container);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  padding: 14px;
-}
-
-.card-soft {
-  background: var(--surface-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
-  padding: 16px;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.pill-primary {
-  background: var(--primary-container);
-  color: var(--on-primary-container);
-}
-
-.pill-secondary {
-  background: var(--secondary-container);
-  color: var(--on-secondary-container);
-}
-
-.pill-tertiary {
-  background: var(--tertiary-container);
-  color: var(--on-tertiary-container);
-}
-
-.pill-soft {
-  background: var(--surface-low);
-  color: var(--on-surface-variant);
-  border: 1px solid var(--outline-variant);
-}
-
-/* 按钮 */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 13px;
-  padding: 9px 16px;
-  transition: opacity 150ms ease, transform 150ms ease, background-color 150ms ease;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: var(--on-primary);
-  box-shadow: var(--shadow-card);
-}
-
-.btn-primary:hover {
-  opacity: 0.93;
-}
-
-.btn-secondary {
-  background: var(--secondary);
-  color: var(--on-secondary);
-}
-
-.btn-tonal {
-  background: var(--secondary-container);
-  color: var(--on-secondary-container);
-}
-
-.btn-outline {
-  background: var(--surface-low);
-  color: var(--on-surface);
-  border: 1px solid var(--outline-variant);
-}
-
-.btn-full {
-  width: 100%;
-  padding: 11px 16px;
+.custom-prose {
+  margin: 0;
   font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.9;
 }
 
-/* 价格数字 */
-.price {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.price-lg {
-  font-size: 26px;
-  line-height: 1.1;
-}
-
-.price-md {
-  font-size: 20px;
-  line-height: 1.2;
-}
-
-.price-sm {
-  font-size: 14px;
-}
-
-/* 1. 首页主视觉 Hero */
-.section-eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.eyebrow-note {
-  font-size: 12px;
-  color: var(--on-surface-variant);
-}
-
-.hero-card {
-  cursor: pointer;
-  transition: transform 180ms ease;
-}
-
-.hero-card:active {
-  transform: scale(0.99);
-}
-
-.hero-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--surface-container);
-  overflow: hidden;
-}
-
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-}
-
-.hero-body {
-  padding: 14px;
+.tier-table {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  border-top: 1px solid var(--rule);
+  margin-top: 4px;
 }
 
-.hero-row {
+.tier-line {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13.5px;
+  color: var(--ink-body);
 }
 
-.hero-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.hero-desc {
-  margin: 0;
-  font-size: 12px;
-  color: var(--on-surface-variant);
-}
-
-/* 2. 来图定制横幅 */
-.custom-banner {
+.custom-btn-wrap {
+  margin-top: 10px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  cursor: pointer;
+  gap: 20px;
 }
 
-.custom-banner-thumb {
-  width: 80px;
-  height: 80px;
-  border-radius: var(--radius-md);
-  object-fit: cover;
-  border: 1px solid var(--outline-variant);
-  flex-shrink: 0;
+.custom-period {
+  font-size: 12.5px;
+  color: var(--ink-meta);
+  letter-spacing: 0.06em;
 }
 
-.custom-banner-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+/* =========================================================
+   ACT IV：三栏书籍版权页落款（充裕呼吸感、零重复微信行、零朱印复贴）
+   ========================================================= */
+.site-colophon {
+  padding: 76px 0 84px;
+  border-top: 1px solid var(--rule);
 }
 
-.custom-banner-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.custom-banner-title {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--on-secondary-container);
-}
-
-.custom-banner-text {
-  margin: 0;
-  font-size: 12px;
-  color: var(--on-secondary-container);
-  opacity: 0.9;
-}
-
-/* 3. 筛选标签条 */
-.chip-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-}
-
-.chip-row::-webkit-scrollbar {
-  display: none;
-}
-
-.filter-chip {
-  flex-shrink: 0;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  font-size: 13px;
-  font-weight: 600;
-  background: var(--surface-lowest);
-  color: var(--on-surface-variant);
-  border: 1px solid var(--outline-variant);
-  transition: all 150ms ease;
-}
-
-.filter-chip.is-active {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-}
-
-/* 4. 小红书双列种草瀑布流 */
-.masonry-grid {
+.colophon-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 1.35fr 1.25fr 1fr;
+  gap: 48px;
   align-items: start;
 }
 
-.masonry-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.colophon-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--pine);
 }
 
-.feed-card {
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.feed-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
-}
-
-.feed-media {
-  position: relative;
-  width: 100%;
-  background: var(--surface-container);
-  overflow: hidden;
-}
-
-.feed-media.ratio-tall {
-  aspect-ratio: 3 / 4;
-}
-
-.feed-media.ratio-square {
-  aspect-ratio: 1 / 1;
-}
-
-.feed-media.ratio-wide {
-  aspect-ratio: 4 / 3;
-}
-
-.feed-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.feed-tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-}
-
-.feed-price-pill {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  background: rgba(255, 255, 255, 0.94);
-  padding: 3px 9px;
-  border-radius: var(--radius-full);
-  box-shadow: 0 2px 6px rgba(57, 46, 40, 0.12);
-}
-
-.feed-body {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.feed-title {
+.colophon-text {
   margin: 0;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--on-surface);
-  line-height: 1.4;
+  color: var(--ink-body);
+  line-height: 1.95;
 }
 
-.feed-meta {
+.colophon-wx-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--on-surface-variant);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
-.like-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: var(--on-surface-variant);
-  padding: 2px 4px;
-  border-radius: var(--radius-full);
+.colophon-wx-id {
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--pine);
+  letter-spacing: 0.02em;
 }
 
-.like-btn.is-liked {
-  color: var(--secondary);
+/* =========================================================
+   内页通用布局（作品详情 / 来图定制 / 购物袋 / 微信下单）
+   ========================================================= */
+.subpage-wrap {
+  padding: 48px 0 88px;
 }
 
-/* 商品详情页 */
+.detail-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
 .gallery-main {
   position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-xl);
+  aspect-ratio: 4 / 3.3;
   overflow: hidden;
-  border: 1px solid var(--outline-variant);
-  background: var(--surface-container);
-  box-shadow: var(--shadow-card);
+  background: var(--linen);
 }
 
 .gallery-main img {
@@ -627,36 +726,34 @@ button {
 
 .gallery-counter {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--on-surface);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-family: var(--font-display);
+  bottom: 14px;
+  right: 14px;
+  background: rgba(248, 244, 236, 0.92);
+  padding: 3px 11px;
+  font-family: var(--font-num);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--pine);
 }
 
 .gallery-thumbs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .gallery-thumb {
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 2px solid transparent;
-  opacity: 0.72;
-  transition: opacity 150ms ease, border-color 150ms ease;
+  opacity: 0.5;
+  border-bottom: 2px solid transparent;
+  transition: opacity 140ms ease, border-color 140ms ease;
 }
 
 .gallery-thumb.is-active {
-  border-color: var(--primary);
   opacity: 1;
+  border-bottom-color: var(--vermilion);
 }
 
 .gallery-thumb img {
@@ -665,353 +762,206 @@ button {
   object-fit: cover;
 }
 
-.spec-pills {
+.detail-info-col {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .option-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.option-btn {
-  padding: 8px 15px;
-  border-radius: var(--radius-full);
-  font-size: 13px;
-  font-weight: 600;
-  background: var(--surface-low);
-  border: 1px solid var(--outline-variant);
-  color: var(--on-surface-variant);
-}
-
-.option-btn.is-active {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-}
-
-.notice-box {
-  display: flex;
-  align-items: flex-start;
   gap: 10px;
-}
-
-.notice-box h3 {
-  margin: 0 0 4px;
-  font-size: 13px;
-  color: var(--on-secondary-container);
-}
-
-.notice-box p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--on-secondary-container);
-}
-
-/* 来图定制 & 微信付款卡片 */
-.price-tier-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
   margin-top: 12px;
 }
 
-.price-tier-item {
-  background: var(--surface-lowest);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  padding: 10px 6px;
-  text-align: center;
+.option-chip {
+  padding: 9px 18px;
+  border-radius: 3px;
+  font-size: 13px;
+  background: var(--tint);
+  color: var(--ink-body);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.option-chip.is-active {
+  background: var(--pine);
+  color: var(--paper);
+}
+
+.surface-panel {
+  background: var(--tint);
+  padding: 28px;
+}
+
+.narrow-col {
+  max-width: 680px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 28px;
 }
 
-.price-tier-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--on-surface);
-}
-
-.wechat-card {
+.wechat-box {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
-  padding: 20px 16px;
-}
-
-.owner-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.owner-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-full);
-  object-fit: cover;
-  border: 1px solid var(--outline-variant);
+  gap: 18px;
 }
 
 .qr-frame {
-  width: 196px;
-  height: 196px;
-  padding: 10px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-low);
-  border: 1px solid var(--outline-variant);
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  background: #FFFFFF;
 }
 
 .qr-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-sm);
 }
 
-.qr-caption {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.copy-row {
+.copy-strip {
   width: 100%;
-  background: var(--surface-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
+  max-width: 420px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  text-align: left;
-}
-
-.copy-label {
-  display: block;
-  font-size: 12px;
-  color: var(--on-surface-variant);
-}
-
-.copy-value {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--on-surface);
-}
-
-.phrase-box {
-  width: 100%;
-  background: var(--surface-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.phrase-text {
-  margin: 0;
-  font-size: 13px;
-  color: var(--on-surface-variant);
-}
-
-/* 3 步指引 */
-.step-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.step-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.step-num {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-full);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.step-item p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--on-surface);
-}
-
-/* 购物车 & 分类列表 */
-.cart-item {
-  display: flex;
-  align-items: center;
   gap: 12px;
-  padding: 12px;
+  text-align: left;
+}
+
+.phrase-panel {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper);
+  padding: 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .cart-thumb {
-  width: 68px;
-  height: 68px;
-  border-radius: var(--radius-md);
+  width: 78px;
+  height: 78px;
   object-fit: cover;
-  border: 1px solid var(--outline-variant);
   flex-shrink: 0;
-}
-
-.cart-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.cart-title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.cart-sub {
-  margin: 2px 0 6px;
-  font-size: 12px;
-  color: var(--on-surface-variant);
-}
-
-.qty-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
 
 .qty-ctrl {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--surface-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-full);
-  padding: 2px 8px;
-}
-
-.qty-ctrl button {
-  width: 22px;
-  height: 22px;
-  font-weight: 700;
-  color: var(--primary);
+  gap: 14px;
+  background: var(--tint);
+  border-radius: 3px;
+  padding: 4px 12px;
+  font-family: var(--font-num);
+  font-size: 13.5px;
 }
 
 .empty-state {
   text-align: center;
-  padding: 36px 20px;
+  padding: 72px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  color: var(--on-surface-variant);
-}
-
-/* 底部详情操作栏 */
-.detail-footer {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 430px;
-  z-index: 30;
-  background: var(--surface-lowest);
-  border-top: 1px solid var(--outline-variant);
-  padding: 10px var(--page-margin) calc(10px + env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* 底部主导航 */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 430px;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--outline-variant);
-  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.nav-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  color: var(--on-surface-variant);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 0;
-}
-
-.nav-item.is-active {
-  color: var(--primary);
-}
-
-.nav-badge {
-  position: absolute;
-  top: -2px;
-  right: calc(50% - 20px);
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: var(--radius-full);
-  background: var(--secondary);
-  color: #FFFFFF;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  gap: 16px;
+  color: var(--ink-body);
 }
 
 /* Toast 提示 */
 .toast {
   position: fixed;
-  bottom: 84px;
+  bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 50;
-  background: rgba(57, 46, 40, 0.92);
-  color: #FDF9F3;
-  padding: 9px 18px;
-  border-radius: var(--radius-full);
+  background: var(--pine);
+  color: var(--paper);
+  padding: 11px 22px;
+  border-radius: 3px;
   font-size: 13px;
-  font-weight: 500;
+  letter-spacing: 0.06em;
   white-space: nowrap;
-  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================================
+   移动端完整响应式折叠（< 860px）
+   ========================================================= */
+@media (max-width: 860px) {
+  :root {
+    --gutter: 22px;
+  }
+
+  .cover-spread {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .cover-left {
+    padding: 36px var(--gutter) 34px;
+    max-width: none;
+    margin: 0;
+    gap: 28px;
+  }
+
+  .cover-display {
+    font-size: 36px;
+  }
+
+  .cover-right-plate {
+    aspect-ratio: 4 / 3.6;
+  }
+
+  .gallery-chapter {
+    padding: 64px 0 72px;
+  }
+
+  .chapter-intro-row {
+    margin-bottom: 40px;
+  }
+
+  .artbook-spreads {
+    gap: 52px;
+  }
+
+  .spread-row-a,
+  .spread-row-b,
+  .custom-grid,
+  .colophon-grid,
+  .detail-split {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .offset-down-lg,
+  .offset-down-sm {
+    margin-top: 0;
+  }
+
+  .custom-section {
+    padding: 64px 0;
+  }
+
+  .site-colophon {
+    padding: 56px 0 64px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
 }

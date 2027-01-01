@@ -1,43 +1,33 @@
 /* =========================================================
-   Joy的手作工坊 — 店铺配置、商品数据与交互逻辑
-   提示：修改下方 SHOP_CONFIG 即可替换你自己的微信号、二维码和商品
+   Joy 的手作工坊 — 独立羊毛毡画廊作品集 · 数据与交互
    ========================================================= */
 
 const SHOP_CONFIG = {
-  shopName: "Joy的手作工坊",
-  tagline: "温柔手作 · 治愈日常",
+  shopName: "Joy 的手作工坊",
   ownerName: "店主 Joy",
   ownerBio: "每只作品都由我亲自沟通与戳制",
   wechatId: "JoyHandmade_01", // 改成你的真实微信号
-  wechatQrImage: "./素材/Joy微信二维码.jpg", // 替换此图片即可换成你的真实微信二维码
+  wechatQrImage: "./素材/Joy微信二维码.jpg",
   ownerAvatar: "./素材/店主Joy头像.jpg",
-  customLeadTime: "约7-14天工期",
   customPhrase: "Joy你好！我想发毛孩子照片来图定制羊毛毡~"
 };
 
+/* 5 件精选在售作品（零中点串联、零散装英文、每件配真实羊毛色卡指纹） */
 const PRODUCTS = [
   {
     id: "caramel-bear",
-    title: "焦糖小熊包包挂件",
-    feedTitle: "焦糖小熊挂帆布包也太绝了！",
+    title: "焦糖小熊挂件",
+    sizeLabel: "高约六厘米，限量五只",
     price: 68,
-    category: "包包挂件",
-    isSpot: true,
-    badge: "买家秀",
-    badgeType: "tertiary",
-    author: "@糯米团团",
-    likes: 328,
-    ratio: "ratio-tall",
+    woolColors: ["#A4663B", "#6D7C69", "#EFE5D4"],
     image: "./素材/焦糖小熊主图.jpg",
-    feedImage: "./素材/买家秀帆布包.jpg",
     gallery: [
       "./素材/焦糖小熊主图.jpg",
-      "./素材/买家秀帆布包.jpg",
+      "./素材/草莓兔兔手持实拍.jpg",
       "./素材/云朵小猫挂饰.jpg",
-      "./素材/草莓兔兔摆件.jpg"
+      "./素材/柯基屁屁胸针.jpg"
     ],
-    summary: "澳洲美丽奴羊毛慢工戳制 · 赠防尘礼盒",
-    specs: ["纯羊毛手工戳制", "约 6cm", "附赠防尘袋"],
+    summary: "系着灰绿手工针织小围巾，高约六厘米，附赠棉麻防尘布袋。",
     options: [
       { label: "钥匙扣款", extra: 0 },
       { label: "包包挂绳款", extra: 0 },
@@ -46,26 +36,19 @@ const PRODUCTS = [
   },
   {
     id: "strawberry-bunny",
-    title: "草莓兔兔桌面摆件",
-    feedTitle: "草莓兔兔桌面摆件 · 书桌治愈角",
+    title: "草莓兔兔摆件",
+    sizeLabel: "高约八厘米",
+    note: "高约八厘米，捧着小红草莓的掌心小兔，静静守在书桌或窗台一角。",
     price: 88,
-    category: "治愈摆件",
-    isSpot: true,
-    badge: "现货",
-    badgeType: "primary",
-    author: "@草莓奶冻",
-    likes: 215,
-    ratio: "ratio-square",
-    image: "./素材/草莓兔兔摆件.jpg",
-    feedImage: "./素材/草莓兔兔摆件.jpg",
+    woolColors: ["#EFE6D5", "#C24A3E"],
+    image: "./素材/草莓兔兔手持实拍.jpg",
     gallery: [
+      "./素材/草莓兔兔手持实拍.jpg",
       "./素材/草莓兔兔摆件.jpg",
       "./素材/焦糖小熊主图.jpg",
-      "./素材/云朵小猫挂饰.jpg",
-      "./素材/奶油小羊耳机套.jpg"
+      "./素材/云朵小猫挂饰.jpg"
     ],
-    summary: "软乎乎的草莓小兔，放书桌或床头超治愈",
-    specs: ["纯羊毛手工戳制", "约 8cm", "附赠防尘袋"],
+    summary: "高约八厘米，捧着红草莓的圆滚滚小兔，静静守在书桌或床头一角。",
     options: [
       { label: "桌面摆件款", extra: 0 },
       { label: "木质底座款 (+¥12)", extra: 12 },
@@ -74,26 +57,19 @@ const PRODUCTS = [
   },
   {
     id: "cloud-cat",
-    title: "治愈云朵小猫挂饰",
-    feedTitle: "治愈云朵小猫挂饰",
+    title: "云朵小猫挂件",
+    sizeLabel: "高约五点五厘米",
+    note: "高约五点五厘米，软绵腮红小白猫，缀一枚清脆小铜铃。",
     price: 58,
-    category: "包包挂件",
-    isSpot: true,
-    badge: "",
-    badgeType: "primary",
-    author: "现货 · 手工戳制",
-    likes: 142,
-    ratio: "ratio-square",
+    woolColors: ["#F3ECE0", "#E2A295"],
     image: "./素材/云朵小猫挂饰.jpg",
-    feedImage: "./素材/云朵小猫挂饰.jpg",
     gallery: [
       "./素材/云朵小猫挂饰.jpg",
-      "./素材/买家秀帆布包.jpg",
       "./素材/焦糖小熊主图.jpg",
-      "./素材/柯基屁屁胸针.jpg"
+      "./素材/柯基屁屁胸针.jpg",
+      "./素材/草莓兔兔手持实拍.jpg"
     ],
-    summary: "云朵般轻盈的小白猫，挂耳机包和钥匙都好看",
-    specs: ["纯羊毛手工戳制", "约 5.5cm", "附赠防尘袋"],
+    summary: "高约五点五厘米，云朵般轻软的腮红小白猫，缀一枚清脆小铜铃。",
     options: [
       { label: "钥匙扣款", extra: 0 },
       { label: "包包挂绳款", extra: 0 },
@@ -102,26 +78,19 @@ const PRODUCTS = [
   },
   {
     id: "corgi-brooch",
-    title: "软乎乎柯基屁屁胸针",
-    feedTitle: "软乎乎柯基屁屁胸针",
+    title: "柯基屁屁胸针",
+    sizeLabel: "宽约五厘米",
+    note: "宽约五厘米，蓬松爱心小短尾配防刮别针，别在毛衣上格外俏皮。",
     price: 45,
-    category: "包包挂件",
-    isSpot: true,
-    badge: "买家秀",
-    badgeType: "tertiary",
-    author: "别毛衣超可爱",
-    likes: 189,
-    ratio: "ratio-square",
+    woolColors: ["#D7894E", "#EFE6D5"],
     image: "./素材/柯基屁屁胸针.jpg",
-    feedImage: "./素材/柯基屁屁胸针.jpg",
     gallery: [
       "./素材/柯基屁屁胸针.jpg",
-      "./素材/买家秀帆布包.jpg",
       "./素材/奶油小羊耳机套.jpg",
-      "./素材/草莓兔兔摆件.jpg"
+      "./素材/草莓兔兔手持实拍.jpg",
+      "./素材/云朵小猫挂饰.jpg"
     ],
-    summary: "圆滚滚的柯基小屁屁，别在毛衣或围巾上超吸睛",
-    specs: ["防刮安全别针", "约 5cm", "附赠防尘袋"],
+    summary: "宽约五厘米，爱心小短尾配防刮别针，别在针织衫或围巾上很俏皮。",
     options: [
       { label: "经典胸针款", extra: 0 },
       { label: "磁吸徽章款 (+¥6)", extra: 6 },
@@ -129,55 +98,20 @@ const PRODUCTS = [
     ]
   },
   {
-    id: "custom-pet",
-    title: "来图定制 · 毛孩子羊毛毡",
-    feedTitle: "姐妹们都夸神还原的柴犬宝宝",
-    price: 198,
-    category: "宠物定制",
-    isSpot: false,
-    badge: "买家秀",
-    badgeType: "tertiary",
-    author: "@柴柴麻麻",
-    likes: 264,
-    ratio: "ratio-wide",
-    image: "./素材/毛孩子定制.jpg",
-    feedImage: "./素材/毛孩子定制.jpg",
-    gallery: [
-      "./素材/毛孩子定制.jpg",
-      "./素材/焦糖小熊主图.jpg",
-      "./素材/草莓兔兔摆件.jpg",
-      "./素材/云朵小猫挂饰.jpg"
-    ],
-    summary: "发来照片，把家里的小猫小狗一针一针留住",
-    specs: ["1对1微信沟通", "制作中发进度图", "预计 7-14 天"],
-    options: [
-      { label: "宠物挂件 (¥158起)", extra: -40 },
-      { label: "桌面摆件 (¥198起)", extra: 0 },
-      { label: "立体相框 (¥268起)", extra: 70 }
-    ]
-  },
-  {
     id: "sheep-airpods",
     title: "奶油小羊耳机套",
-    feedTitle: "奶油小羊耳机套 · 防摔毛绒款",
+    sizeLabel: "适用 AirPods 全系",
+    note: "适用 AirPods 全系，蓬松卷毛全包裹，兼顾柔软手感与日常防摔。",
     price: 76,
-    category: "治愈摆件",
-    isSpot: true,
-    badge: "",
-    badgeType: "primary",
-    author: "@小羊不困",
-    likes: 96,
-    ratio: "ratio-square",
+    woolColors: ["#E9DEC8", "#83695A"],
     image: "./素材/奶油小羊耳机套.jpg",
-    feedImage: "./素材/奶油小羊耳机套.jpg",
     gallery: [
       "./素材/奶油小羊耳机套.jpg",
       "./素材/云朵小猫挂饰.jpg",
-      "./素材/草莓兔兔摆件.jpg",
+      "./素材/草莓兔兔手持实拍.jpg",
       "./素材/焦糖小熊主图.jpg"
     ],
-    summary: "软糯卷毛小羊保护套，手感蓬松又防摔",
-    specs: ["支持 AirPods 全系", "纯羊毛手工戳制", "附赠防尘袋"],
+    summary: "适用 AirPods 全系，软糯卷毛小羊保护套，蓬松手感兼顾日常防摔。",
     options: [
       { label: "AirPods Pro / 2", extra: 0 },
       { label: "AirPods 3 / 4", extra: 0 },
@@ -187,19 +121,15 @@ const PRODUCTS = [
 ];
 
 /* =========================================================
-   状态管理（支持点赞与购物车本地保存）
+   状态管理
    ========================================================= */
 const state = {
-  view: "home", // home | category | custom | cart | profile | detail | checkout
+  view: "home", // home | custom | cart | detail | checkout
   history: [],
-  filter: "全部",
-  searchOpen: false,
-  searchQuery: "",
   activeProductId: "caramel-bear",
   activeGalleryIdx: 0,
   activeOptionIdx: 0,
   checkoutItems: [],
-  likes: loadStorage("joy_likes", ["caramel-bear", "strawberry-bunny", "corgi-brooch", "custom-pet"]),
   cart: loadStorage("joy_cart", [])
 };
 
@@ -216,49 +146,35 @@ function saveStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // 忽略无痕模式等存储异常
+    // 忽略无痕模式异常
   }
 }
 
-/* =========================================================
-   可爱小熊手作 Logo（内联 SVG）与常用图标
-   ========================================================= */
-const BEAR_LOGO_SVG = `
-  <svg viewBox="0 0 44 44" class="brand-logo" role="img" aria-label="Joy的手作工坊小熊Logo">
-    <circle cx="22" cy="22" r="21" fill="#FFEDE8" stroke="#D5C3BA" stroke-width="1.2"/>
-    <circle cx="12" cy="14" r="5" fill="#C99A7B"/>
-    <circle cx="12" cy="14" r="2.6" fill="#FFDBCF"/>
-    <circle cx="32" cy="14" r="5" fill="#C99A7B"/>
-    <circle cx="32" cy="14" r="2.6" fill="#FFDBCF"/>
-    <ellipse cx="22" cy="24" rx="12.5" ry="10.5" fill="#C99A7B"/>
-    <ellipse cx="22" cy="26.5" rx="5.5" ry="4" fill="#FFF7F0"/>
-    <circle cx="17" cy="22" r="1.5" fill="#392E28"/>
-    <circle cx="27" cy="22" r="1.5" fill="#392E28"/>
-    <ellipse cx="14.5" cy="25.5" rx="2.3" ry="1.4" fill="#F4A698"/>
-    <ellipse cx="29.5" cy="25.5" rx="2.3" ry="1.4" fill="#F4A698"/>
-    <ellipse cx="22" cy="25" rx="1.8" ry="1.3" fill="#51443E"/>
-    <path d="M20.2 27.5 Q22 29.2 23.8 27.5" fill="none" stroke="#51443E" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M35 8 L36 10.5 L38.5 11.5 L36 12.5 L35 15 L34 12.5 L31.5 11.5 L34 10.5 Z" fill="#D48C70"/>
+/* 全页唯一一枚「手作」方形朱印（置顶品牌签名，零复贴） */
+const CRAFT_HANKO_SVG = `
+  <svg viewBox="0 0 36 36" class="craft-hanko" role="img" aria-label="手作朱印">
+    <path d="M2.6 3.2 L33.2 2.6 L33.4 33.4 L2.8 33.0 Z" fill="none" stroke="#C2492F" stroke-width="1.5"/>
+    <text x="18" y="15.8" text-anchor="middle" fill="#C2492F" font-family="'Noto Serif SC', serif" font-size="11.5" font-weight="600">手</text>
+    <text x="18" y="28.6" text-anchor="middle" fill="#C2492F" font-family="'Noto Serif SC', serif" font-size="11.5" font-weight="600">作</text>
   </svg>
 `;
 
 const ICONS = {
-  search: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>`,
-  back: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  sparkle: `<svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>`,
-  paw: `<svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="8.5" r="2.1"/><circle cx="12" cy="6.5" r="2.1"/><circle cx="16" cy="8.5" r="2.1"/><circle cx="18.5" cy="12" r="1.8"/><path d="M12 11c-3 0-5.5 2.4-5.5 5.2 0 1.6 1.2 2.8 2.8 2.8h5.4c1.6 0 2.8-1.2 2.8-2.8C17.5 13.4 15 11 12 11z"/></svg>`,
-  heart: (filled) => `<svg class="icon-sm" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.7-9.2-9C1.5 8.1 3.7 5 7 5c2 0 3.7 1.1 5 2.8C13.3 6.1 15 5 17 5c3.3 0 5.5 3.1 4.2 6.5-1.7 4.3-9.2 9-9.2 9z" stroke-linejoin="round"/></svg>`,
-  copy: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-  chat: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5z" stroke-linejoin="round"/></svg>`,
-  qr: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h6v-1"/></svg>`,
-  home: `<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>`,
-  category: `<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>`,
-  bag: `<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 8h12l1 12H5L6 8z" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
-  user: `<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke-linecap="round"/></svg>`
+  back: `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 
+function renderPrice(amount, sizePx, suffix = "") {
+  return `<span class="price-wrap" style="font-size:${sizePx}px"><span class="yen">¥</span><span class="amount">${amount}</span>${suffix ? `<span class="suffix">${suffix}</span>` : ""}</span>`;
+}
+
+function renderSwatches(colors) {
+  return `<span class="wool-swatches" aria-label="羊毛配色">${colors
+    .map((c) => `<span class="wool-dot" style="background:${c}"></span>`)
+    .join("")}</span>`;
+}
+
 /* =========================================================
-   工具函数
+   工具与导航
    ========================================================= */
 let toastTimer = null;
 function showToast(msg) {
@@ -287,7 +203,7 @@ async function copyText(text, successMsg) {
     }
     showToast(successMsg);
   } catch {
-    showToast("复制失败，请长按手动复制哦~");
+    showToast("复制失败，请长按手动复制哦");
   }
 }
 
@@ -299,10 +215,8 @@ function getCartCount() {
   return state.cart.reduce((sum, item) => sum + item.qty, 0);
 }
 
-const TOP_TABS = ["home", "category", "custom", "cart", "profile"];
-
 function navigate(nextView, opts = {}) {
-  if (TOP_TABS.includes(nextView)) {
+  if (nextView === "home") {
     state.history = [];
   } else if (nextView !== state.view && !opts.isBack) {
     state.history.push(state.view);
@@ -316,9 +230,6 @@ function navigate(nextView, opts = {}) {
   if (opts.checkoutItems) {
     state.checkoutItems = opts.checkoutItems;
   }
-  if (nextView !== "home") {
-    state.searchOpen = false;
-  }
   render();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -328,22 +239,11 @@ function goBack() {
   navigate(target, { isBack: true });
 }
 
-function toggleLike(productId) {
-  const idx = state.likes.indexOf(productId);
-  if (idx >= 0) {
-    state.likes.splice(idx, 1);
-  } else {
-    state.likes.push(productId);
-    showToast("已加入喜欢的小本本~");
-  }
-  saveStorage("joy_likes", state.likes);
-  render();
-}
-
 function addToCart(product, option) {
-  const unitPrice = product.price + option.extra;
+  const opt = option || product.options[0];
+  const unitPrice = product.price + opt.extra;
   const existing = state.cart.find(
-    (c) => c.productId === product.id && c.optionLabel === option.label
+    (c) => c.productId === product.id && c.optionLabel === opt.label
   );
   if (existing) {
     existing.qty += 1;
@@ -351,14 +251,14 @@ function addToCart(product, option) {
     state.cart.push({
       productId: product.id,
       title: product.title,
-      optionLabel: option.label,
+      optionLabel: opt.label,
       unitPrice,
       qty: 1,
       image: product.image
     });
   }
   saveStorage("joy_cart", state.cart);
-  showToast(`已将「${product.title}」放进购物袋`);
+  showToast(`已将「${product.title}」加入购物袋`);
   render();
 }
 
@@ -367,271 +267,260 @@ function addToCart(product, option) {
    ========================================================= */
 function renderHeader() {
   const header = document.getElementById("app-header");
-  const searchDrawer = document.getElementById("search-bar");
-  searchDrawer.hidden = !(state.view === "home" && state.searchOpen);
+  const cartCount = getCartCount();
 
-  if (state.view === "detail") {
-    const product = getProduct(state.activeProductId);
-    const liked = state.likes.includes(product.id);
+  if (state.view !== "home") {
+    const titleMap = {
+      detail: "作品详情",
+      custom: "来图定制",
+      cart: "购物袋",
+      checkout: "微信下单"
+    };
     header.innerHTML = `
-      <button type="button" class="icon-circle-btn" id="btn-back" aria-label="返回">${ICONS.back}</button>
-      <span class="brand-title">${SHOP_CONFIG.shopName} · 宝贝详情</span>
-      <button type="button" class="icon-circle-btn ${liked ? "is-liked" : ""}" id="btn-detail-like" aria-label="收藏宝贝">${ICONS.heart(liked)}</button>
-    `;
-    document.getElementById("btn-back").onclick = () => goBack();
-    document.getElementById("btn-detail-like").onclick = () => toggleLike(product.id);
-    return;
-  }
-
-  if (state.view === "checkout") {
-    header.innerHTML = `
-      <button type="button" class="icon-circle-btn" id="btn-back" aria-label="返回">${ICONS.back}</button>
-      <span class="brand-title">${SHOP_CONFIG.shopName} · 微信下单</span>
-      <span style="width:38px"></span>
-    `;
-    document.getElementById("btn-back").onclick = () => goBack();
-    return;
-  }
-
-  if (state.view === "custom") {
-    header.innerHTML = `
-      <div class="brand-group">
-        ${BEAR_LOGO_SVG}
-        <div>
-          <h1 class="brand-title">${SHOP_CONFIG.shopName}</h1>
-          <p class="brand-sub">来图定制 · 1对1私聊</p>
-        </div>
+      <div class="container header-inner">
+        <button type="button" class="back-link" id="btn-back">${ICONS.back}返回</button>
+        <span class="brand-wordmark" style="font-size:15.5px">${titleMap[state.view] || ""}</span>
+        ${
+          state.view === "cart"
+            ? `<span style="width:64px"></span>`
+            : `<button type="button" class="nav-link" id="btn-top-cart">购物袋${cartCount > 0 ? `<span class="bag-count">(${cartCount})</span>` : ""}</button>`
+        }
       </div>
-      <span class="pill pill-secondary">${SHOP_CONFIG.customLeadTime}</span>
     `;
+    document.getElementById("btn-back").onclick = () => goBack();
+    const topCart = document.getElementById("btn-top-cart");
+    if (topCart) topCart.onclick = () => navigate("cart");
     return;
   }
-
-  const subMap = {
-    home: SHOP_CONFIG.tagline,
-    category: "按类别慢慢逛逛",
-    cart: "选好后加Joy微信一键发单",
-    profile: "我的收藏与工坊小档案"
-  };
 
   header.innerHTML = `
-    <div class="brand-group">
-      ${BEAR_LOGO_SVG}
-      <div>
-        <h1 class="brand-title">${SHOP_CONFIG.shopName}</h1>
-        <p class="brand-sub">${subMap[state.view] || SHOP_CONFIG.tagline}</p>
+    <div class="container header-inner">
+      <div class="brand-signature" id="btn-brand-home">
+        ${CRAFT_HANKO_SVG}
+        <h1 class="brand-wordmark"><span class="brand-en">Joy</span>的手作工坊</h1>
       </div>
+      <nav class="nav-links" aria-label="主导航">
+        <button type="button" class="nav-link" id="btn-nav-works">本月现货</button>
+        <button type="button" class="nav-link" id="btn-nav-custom">来图定制</button>
+        <button type="button" class="nav-link" id="btn-top-cart">购物袋${cartCount > 0 ? `<span class="bag-count">(${cartCount})</span>` : ""}</button>
+      </nav>
     </div>
-    ${
-      state.view === "home"
-        ? `<button type="button" class="icon-circle-btn" id="btn-toggle-search" aria-label="搜索手作">${ICONS.search}</button>`
-        : `<button type="button" class="pill pill-secondary" id="btn-header-wechat">加Joy微信</button>`
-    }
   `;
 
-  const searchBtn = document.getElementById("btn-toggle-search");
-  if (searchBtn) {
-    searchBtn.onclick = () => {
-      state.searchOpen = !state.searchOpen;
-      renderHeader();
-      if (state.searchOpen) {
-        document.getElementById("search-input").focus();
-      }
-    };
-  }
-  const wechatBtn = document.getElementById("btn-header-wechat");
-  if (wechatBtn) {
-    wechatBtn.onclick = () => navigate("custom");
-  }
+  document.getElementById("btn-brand-home").onclick = () => navigate("home");
+  document.getElementById("btn-nav-works").onclick = () => {
+    const el = document.getElementById("section-works");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+  document.getElementById("btn-nav-custom").onclick = () => navigate("custom");
+  document.getElementById("btn-top-cart").onclick = () => navigate("cart");
 }
 
 function renderHome() {
   const main = document.getElementById("app-main");
   const hero = getProduct("caramel-bear");
-  const filters = ["全部", "包包挂件", "宠物定制", "治愈摆件", "现货"];
-
-  const filtered = PRODUCTS.filter((p) => {
-    const matchFilter =
-      state.filter === "全部" ||
-      (state.filter === "现货" ? p.isSpot : p.category === state.filter);
-    const q = state.searchQuery.trim().toLowerCase();
-    const matchSearch =
-      !q ||
-      p.title.toLowerCase().includes(q) ||
-      p.feedTitle.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q);
-    return matchFilter && matchSearch;
-  });
-
-  const leftCol = [];
-  const rightCol = [];
-  filtered.forEach((item, i) => {
-    (i % 2 === 0 ? leftCol : rightCol).push(item);
-  });
-
-  const renderFeedCard = (item) => {
-    const liked = state.likes.includes(item.id);
-    const displayLikes = item.likes + (liked ? 1 : 0);
-    return `
-      <article class="card feed-card" data-product-id="${item.id}">
-        <div class="feed-media ${item.ratio}">
-          <img src="${item.feedImage}" alt="${item.title}" loading="lazy">
-          ${item.badge ? `<span class="pill ${item.badgeType === "primary" ? "pill-primary" : "pill-tertiary"} feed-tag">${item.badge}</span>` : ""}
-          <span class="feed-price-pill price price-sm">¥${item.price}</span>
-        </div>
-        <div class="feed-body">
-          <h3 class="feed-title">${item.feedTitle}</h3>
-          <div class="feed-meta">
-            <span>${item.author}</span>
-            <button type="button" class="like-btn ${liked ? "is-liked" : ""}" data-like-id="${item.id}" aria-label="点赞">
-              ${ICONS.heart(liked)}
-              <span>${displayLikes}</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  };
+  const bunny = getProduct("strawberry-bunny");
+  const cat = getProduct("cloud-cat");
+  const corgi = getProduct("corgi-brooch");
+  const sheep = getProduct("sheep-airpods");
 
   main.innerHTML = `
-    <!-- 1. 顶部手作主视觉（融合方案一） -->
-    <section aria-label="主推手作">
-      <div class="section-eyebrow">
-        <span class="pill pill-primary">${ICONS.sparkle}每只都是手工一针一针戳制</span>
-        <span class="eyebrow-note">No.01 温暖画册</span>
-      </div>
-      <article class="card hero-card" id="hero-card">
-        <div class="hero-media">
-          <img src="${hero.image}" alt="${hero.title}">
-          <span class="pill pill-secondary hero-badge">店长推荐</span>
+    <!-- ACT I：5:7 建筑感封面首屏 -->
+    <section class="cover-spread" aria-label="工坊封面与本月主推">
+      <div class="cover-left">
+        <div class="cover-editorial">
+          <span class="kicker-vermilion">独立羊毛毡工坊</span>
+          <h2 class="cover-display">一针一针<br>戳出柔软</h2>
+          <p class="cover-manifesto">
+            选用澳洲美丽奴羊毛，在窗边自然光里反复戳制。没有流水线，每只小动物都有独一无二的神态与手感。
+          </p>
         </div>
-        <div class="hero-body">
-          <div class="hero-row">
-            <h2 class="hero-title">${hero.title}</h2>
-            <span class="price price-md">¥${hero.price}</span>
+
+        <article class="cover-featured-plaque" id="hero-card">
+          <div class="featured-top">
+            <span class="featured-label">本月主推</span>
+            ${renderSwatches(hero.woolColors)}
           </div>
-          <div class="hero-row" style="align-items:center">
-            <p class="hero-desc">${hero.summary}</p>
-            <button type="button" class="btn btn-primary" id="btn-hero-buy" style="flex-shrink:0">带小熊回家</button>
+          <h3 class="featured-name">${hero.title}</h3>
+          <p class="featured-desc">${hero.summary}</p>
+          <div class="featured-cta-row">
+            ${renderPrice(hero.price, 24)}
+            <button type="button" class="btn-primary" id="btn-hero-buy">带小熊回家</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="cover-right-plate" id="hero-plate">
+        <img src="${hero.image}" alt="${hero.title}">
+      </div>
+    </section>
+
+    <!-- ACT II：本月现货 — 7:5 → 5:7 错落艺术画册展陈 -->
+    <section class="gallery-chapter" id="section-works" aria-label="本月现货">
+      <div class="container">
+        <div class="chapter-intro-row">
+          <h2 class="chapter-title">本月现货</h2>
+          <p class="chapter-subtitle">小批量现做四件，寄出前皆发实物确认</p>
+        </div>
+
+        <div class="artbook-spreads">
+          <!-- 第一组：7:5 错落（手持暖光草莓兔兔 + 偏下置云朵小猫） -->
+          <div class="spread-row-a">
+            <article class="work-plate" data-product-id="${bunny.id}">
+              <div class="photo-frame ratio-bunny">
+                <img src="${bunny.image}" alt="${bunny.title}" class="warm-grade-bunny" loading="lazy">
+              </div>
+              <div>
+                <div class="work-meta-bar">
+                  <h3 class="work-title">${bunny.title}</h3>
+                  ${renderSwatches(bunny.woolColors)}
+                </div>
+                <p class="work-desc">${bunny.note}</p>
+                <div class="work-buy-row">
+                  ${renderPrice(bunny.price, 20)}
+                  <button type="button" class="ink-action" data-quick-add="${bunny.id}">加入购物袋</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-plate offset-down-lg" data-product-id="${cat.id}">
+              <div class="photo-frame ratio-cat">
+                <img src="${cat.image}" alt="${cat.title}" loading="lazy">
+              </div>
+              <div>
+                <div class="work-meta-bar">
+                  <h3 class="work-title">${cat.title}</h3>
+                  ${renderSwatches(cat.woolColors)}
+                </div>
+                <p class="work-desc">${cat.note}</p>
+                <div class="work-buy-row">
+                  ${renderPrice(cat.price, 20)}
+                  <button type="button" class="ink-action" data-quick-add="${cat.id}">加入购物袋</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 第二组：5:7 反向错落（柯基胸针 + 宽幅奶油小羊耳机套） -->
+          <div class="spread-row-b">
+            <article class="work-plate" data-product-id="${corgi.id}">
+              <div class="photo-frame ratio-corgi">
+                <img src="${corgi.image}" alt="${corgi.title}" loading="lazy">
+              </div>
+              <div>
+                <div class="work-meta-bar">
+                  <h3 class="work-title">${corgi.title}</h3>
+                  ${renderSwatches(corgi.woolColors)}
+                </div>
+                <p class="work-desc">${corgi.note}</p>
+                <div class="work-buy-row">
+                  ${renderPrice(corgi.price, 20)}
+                  <button type="button" class="ink-action" data-quick-add="${corgi.id}">加入购物袋</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-plate offset-down-sm" data-product-id="${sheep.id}">
+              <div class="photo-frame ratio-sheep">
+                <img src="${sheep.image}" alt="${sheep.title}" class="crop-sheep" loading="lazy">
+              </div>
+              <div>
+                <div class="work-meta-bar">
+                  <h3 class="work-title">${sheep.title}</h3>
+                  ${renderSwatches(sheep.woolColors)}
+                </div>
+                <p class="work-desc">${sheep.note}</p>
+                <div class="work-buy-row">
+                  ${renderPrice(sheep.price, 20)}
+                  <button type="button" class="ink-action" data-quick-add="${sheep.id}">加入购物袋</button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-      </article>
+      </div>
     </section>
 
-    <!-- 2. 来图定制横幅（融合方案一） -->
-    <section class="card-warm custom-banner" id="custom-banner" aria-label="来图定制">
-      <img src="./素材/毛孩子定制.jpg" alt="来图定制毛孩子羊毛毡" class="custom-banner-thumb">
-      <div class="custom-banner-body">
-        <div class="custom-banner-head">
-          <h3 class="custom-banner-title">来图定制 · 毛孩子羊毛毡</h3>
-          <span class="price price-sm">¥158起</span>
-        </div>
-        <p class="custom-banner-text">发来照片，把家里的小猫小狗一针一针留住。</p>
-        <div>
-          <button type="button" class="btn btn-secondary" style="padding:6px 12px;font-size:12px">
-            ${ICONS.paw}加微信私聊定制
-          </button>
+    <!-- ACT III：暖亚麻全宽「毛孩子来图定制」7:5 大画幅展区 -->
+    <section class="custom-section" id="custom-banner" aria-label="毛孩子来图定制">
+      <div class="container">
+        <div class="custom-grid">
+          <div class="custom-photo">
+            <img src="./素材/定制对照实拍.jpg" alt="真实柴犬照片与手工羊毛毡成品对照实拍">
+          </div>
+
+          <div class="custom-copy-col">
+            <span class="kicker-vermilion">一对一私人定制</span>
+            <h2 class="custom-headline">把家里的毛孩子<br>留成手作</h2>
+            <p class="custom-prose">
+              添加 Joy 微信发送毛孩子的正面与侧面照片，一对一沟通毛色、神态与配饰；制作途中随时发实拍进度，确认满意后再寄出。
+            </p>
+            <div class="tier-table">
+              <div class="tier-line"><span>宠物挂件</span>${renderPrice(158, 17, "起")}</div>
+              <div class="tier-line"><span>桌面摆件</span>${renderPrice(198, 17, "起")}</div>
+              <div class="tier-line"><span>立体相框</span>${renderPrice(268, 17, "起")}</div>
+            </div>
+            <div class="custom-btn-wrap">
+              <button type="button" class="btn-primary" id="btn-custom-go">预约来图定制</button>
+              <span class="custom-period">工期约七至十四天</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 种草筛选与双列瀑布流（来自方案二） -->
-    <section aria-label="种草瀑布流" style="display:flex;flex-direction:column;gap:12px">
-      <div class="chip-row">
-        ${filters
-          .map(
-            (f) => `<button type="button" class="filter-chip ${state.filter === f ? "is-active" : ""}" data-filter="${f}">${f}</button>`
-          )
-          .join("")}
+    <!-- ACT IV：三栏书籍版权页落款 -->
+    <footer class="site-colophon" aria-label="工坊手记与联络">
+      <div class="container">
+        <div class="colophon-grid">
+          <div>
+            <h3 class="colophon-heading">Joy 的手作工坊</h3>
+            <p class="colophon-text">
+              所有作品均由店主在自然光下逐一戳制成形，每只皆附棉麻防尘布袋与实物确认照。
+            </p>
+          </div>
+          <div>
+            <h3 class="colophon-heading">羊毛毡养护</h3>
+            <p class="colophon-text">
+              请勿用力揉搓或水洗，日常浮毛用小剪刀轻轻修剪即可恢复平整，不佩戴时放回防尘袋收纳。
+            </p>
+          </div>
+          <div>
+            <h3 class="colophon-heading">店主微信</h3>
+            <div class="colophon-wx-row">
+              <span class="colophon-wx-id">${SHOP_CONFIG.wechatId}</span>
+              <button type="button" class="ink-action" id="btn-copy-wx-footer">复制微信号</button>
+            </div>
+          </div>
+        </div>
       </div>
-
-      ${
-        filtered.length === 0
-          ? `<div class="card empty-state"><p>暂时没找到相关手作哦，试试换个关键词，或者直接加 Joy 微信来图定制~</p><button type="button" class="btn btn-primary" id="btn-empty-custom">去来图定制</button></div>`
-          : `<div class="masonry-grid">
-              <div class="masonry-col">${leftCol.map(renderFeedCard).join("")}</div>
-              <div class="masonry-col">${rightCol.map(renderFeedCard).join("")}</div>
-            </div>`
-      }
-    </section>
+    </footer>
   `;
 
-  document.getElementById("hero-card").onclick = () => navigate("detail", { productId: hero.id });
+  const goHero = () => navigate("detail", { productId: hero.id });
+  document.getElementById("hero-card").onclick = goHero;
+  document.getElementById("hero-plate").onclick = goHero;
   document.getElementById("btn-hero-buy").onclick = (e) => {
     e.stopPropagation();
-    navigate("detail", { productId: hero.id });
+    goHero();
   };
   document.getElementById("custom-banner").onclick = () => navigate("custom");
-
-  main.querySelectorAll("[data-filter]").forEach((btn) => {
-    btn.onclick = () => {
-      state.filter = btn.dataset.filter;
-      renderHome();
-    };
-  });
+  document.getElementById("btn-custom-go").onclick = (e) => {
+    e.stopPropagation();
+    navigate("custom");
+  };
+  document.getElementById("btn-copy-wx-footer").onclick = () =>
+    copyText(SHOP_CONFIG.wechatId, `微信号 ${SHOP_CONFIG.wechatId} 已复制`);
 
   main.querySelectorAll("[data-product-id]").forEach((card) => {
     card.onclick = () => navigate("detail", { productId: card.dataset.productId });
   });
 
-  main.querySelectorAll("[data-like-id]").forEach((btn) => {
+  main.querySelectorAll("[data-quick-add]").forEach((btn) => {
     btn.onclick = (e) => {
       e.stopPropagation();
-      toggleLike(btn.dataset.likeId);
-    };
-  });
-
-  const emptyBtn = document.getElementById("btn-empty-custom");
-  if (emptyBtn) emptyBtn.onclick = () => navigate("custom");
-}
-
-function renderCategory() {
-  const main = document.getElementById("app-main");
-  const groups = [
-    { name: "包包挂件 & 胸针", desc: "随身携带的小可爱", items: PRODUCTS.filter((p) => p.category === "包包挂件") },
-    { name: "治愈桌面摆件 & 耳机套", desc: "书桌与日常陪伴", items: PRODUCTS.filter((p) => p.category === "治愈摆件") },
-    { name: "毛孩子专属定制", desc: "加Joy微信1对1来图戳制", items: PRODUCTS.filter((p) => p.category === "宠物定制") }
-  ];
-
-  main.innerHTML = groups
-    .map(
-      (g) => `
-      <section style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;align-items:baseline;justify-content:space-between">
-          <h2 style="margin:0;font-size:16px">${g.name}</h2>
-          <span style="font-size:12px;color:var(--on-surface-variant)">${g.desc}</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          ${g.items
-            .map(
-              (p) => `
-              <article class="card cart-item" data-product-id="${p.id}" style="cursor:pointer">
-                <img src="${p.image}" alt="${p.title}" class="cart-thumb">
-                <div class="cart-info">
-                  <h3 class="cart-title">${p.title}</h3>
-                  <p class="cart-sub">${p.summary}</p>
-                  <div class="qty-row">
-                    <span class="price price-sm">¥${p.price}</span>
-                    <span class="pill pill-soft">${p.isSpot ? "现货速发" : "微信定制"}</span>
-                  </div>
-                </div>
-              </article>
-            `
-            )
-            .join("")}
-        </div>
-      </section>
-    `
-    )
-    .join("");
-
-  main.querySelectorAll("[data-product-id]").forEach((card) => {
-    card.onclick = () => {
-      if (card.dataset.productId === "custom-pet") {
-        navigate("custom");
-      } else {
-        navigate("detail", { productId: card.dataset.productId });
-      }
+      const prod = getProduct(btn.dataset.quickAdd);
+      addToCart(prod, prod.options[0]);
     };
   });
 }
@@ -639,80 +528,49 @@ function renderCategory() {
 function renderCustom() {
   const main = document.getElementById("app-main");
   main.innerHTML = `
-    <!-- 1. 毛孩子定制展示与参考价 -->
-    <section class="card-warm" aria-label="毛孩子来图定制展示">
-      <div style="display:flex;align-items:center;gap:12px">
-        <img src="./素材/毛孩子定制.jpg" alt="毛孩子羊毛毡定制成品" class="custom-banner-thumb">
-        <div>
-          <h2 style="margin:0 0 4px;font-size:17px;color:var(--on-secondary-container)">把你的毛孩子变成软乎乎的羊毛毡~</h2>
-          <p style="margin:0;font-size:12px;color:var(--on-secondary-container)">无需繁琐填表，直接加 Joy 微信发照片沟通细节更省心。</p>
-        </div>
-      </div>
-      <div class="price-tier-grid">
-        <div class="price-tier-item">
-          <span class="price-tier-label">宠物挂件</span>
-          <span class="price price-sm">¥158起</span>
-        </div>
-        <div class="price-tier-item">
-          <span class="price-tier-label">桌面摆件</span>
-          <span class="price price-sm">¥198起</span>
-        </div>
-        <div class="price-tier-item">
-          <span class="price-tier-label">立体相框</span>
-          <span class="price price-sm">¥268起</span>
-        </div>
-      </div>
-    </section>
+    <div class="container subpage-wrap">
+      <div class="narrow-col">
+        <section class="surface-panel" aria-label="毛孩子来图定制介绍">
+          <div class="custom-photo" style="margin-bottom:22px">
+            <img src="./素材/定制对照实拍.jpg" alt="真实宠物照片与羊毛毡成品对照">
+          </div>
+          <span class="kicker-vermilion">工期约七至十四天</span>
+          <h2 class="custom-headline" style="font-size:26px;margin:8px 0 12px">把家里的毛孩子留成手作</h2>
+          <p class="custom-prose" style="margin-bottom:18px">无需繁琐填表，直接添加 Joy 微信发送毛孩子的正面与侧面照片，一对一沟通毛色、尺寸与配饰。</p>
+          <div class="tier-table">
+            <div class="tier-line"><span>宠物挂件</span>${renderPrice(158, 17, "起")}</div>
+            <div class="tier-line"><span>桌面摆件</span>${renderPrice(198, 17, "起")}</div>
+            <div class="tier-line"><span>立体相框</span>${renderPrice(268, 17, "起")}</div>
+          </div>
+        </section>
 
-    <!-- 2. 加 Joy 微信私聊定制主卡片 -->
-    <section class="card wechat-card" aria-label="添加Joy微信私聊定制">
-      <div class="qr-frame">
-        <img src="${SHOP_CONFIG.wechatQrImage}" alt="Joy微信二维码">
-      </div>
-      <p class="qr-caption">长按保存二维码 · 微信扫一扫加Joy私聊定制</p>
+        <section class="surface-panel wechat-box" aria-label="添加Joy微信私聊定制">
+          <div class="qr-frame">
+            <img src="${SHOP_CONFIG.wechatQrImage}" alt="Joy微信二维码">
+          </div>
+          <p style="margin:0;font-size:14px;font-weight:500;color:var(--pine)">长按保存二维码，微信扫一扫加 Joy 私聊定制</p>
 
-      <div class="copy-row">
-        <div>
-          <span class="copy-label">Joy 微信号</span>
-          <span class="copy-value">${SHOP_CONFIG.wechatId}</span>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-copy-wx-custom">
-          ${ICONS.copy}一键复制微信号
-        </button>
-      </div>
+          <div class="copy-strip">
+            <div>
+              <span style="display:block;font-size:12px;color:var(--ink-meta)">Joy 微信号</span>
+              <span class="colophon-wx-id">${SHOP_CONFIG.wechatId}</span>
+            </div>
+            <button type="button" class="btn-primary" id="btn-copy-wx-custom" style="height:36px;padding:0 18px;font-size:12.5px">复制微信号</button>
+          </div>
 
-      <div class="phrase-box">
-        <p class="phrase-text">“${SHOP_CONFIG.customPhrase}”</p>
-        <button type="button" class="btn btn-tonal btn-full" id="btn-copy-phrase">
-          ${ICONS.chat}一键复制定制咨询话术
-        </button>
+          <div class="phrase-panel">
+            <p style="margin:0;font-size:13.5px;color:var(--pine)">“${SHOP_CONFIG.customPhrase}”</p>
+            <button type="button" class="btn-soft btn-full" id="btn-copy-phrase">一键复制定制咨询话术</button>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <!-- 3. 定制 3 步小流程 -->
-    <section class="card-soft" aria-label="来图定制流程">
-      <h2 style="margin:0;font-size:15px">定制 3 步小流程</h2>
-      <div class="step-list">
-        <div class="step-item">
-          <span class="step-num">1</span>
-          <p>加 Joy 微信发毛孩子正面 / 侧面照片</p>
-        </div>
-        <div class="step-item">
-          <span class="step-num">2</span>
-          <p>一对一沟通尺寸、款式与报价</p>
-        </div>
-        <div class="step-item">
-          <span class="step-num">3</span>
-          <p>确认工期（约 7-14 天）并微信付款，制作中发进度图</p>
-        </div>
-      </div>
-    </section>
+    </div>
   `;
 
   document.getElementById("btn-copy-wx-custom").onclick = () =>
-    copyText(SHOP_CONFIG.wechatId, `微信号 ${SHOP_CONFIG.wechatId} 已复制，快去微信添加吧~`);
+    copyText(SHOP_CONFIG.wechatId, `微信号 ${SHOP_CONFIG.wechatId} 已复制`);
   document.getElementById("btn-copy-phrase").onclick = () =>
-    copyText(SHOP_CONFIG.customPhrase, "定制咨询话术已复制，加上好友直接粘贴发给 Joy~");
+    copyText(SHOP_CONFIG.customPhrase, "定制咨询话术已复制，加上微信直接粘贴即可");
 }
 
 function renderDetail() {
@@ -722,68 +580,66 @@ function renderDetail() {
   const finalPrice = product.price + selectedOpt.extra;
 
   main.innerHTML = `
-    <!-- 商品画廊 -->
-    <section aria-label="商品图片展示">
-      <div class="gallery-main">
-        <img src="${product.gallery[state.activeGalleryIdx]}" alt="${product.title}">
-        <span class="gallery-counter">${state.activeGalleryIdx + 1} / ${product.gallery.length}</span>
-      </div>
-      <div class="gallery-thumbs">
-        ${product.gallery
-          .map(
-            (src, idx) => `
-            <button type="button" class="gallery-thumb ${idx === state.activeGalleryIdx ? "is-active" : ""}" data-thumb="${idx}">
-              <img src="${src}" alt="缩略图 ${idx + 1}">
-            </button>
-          `
-          )
-          .join("")}
-      </div>
-    </section>
+    <div class="container subpage-wrap">
+      <div class="detail-split">
+        <section aria-label="作品图片展示">
+          <div class="gallery-main">
+            <img src="${product.gallery[state.activeGalleryIdx]}" alt="${product.title}">
+            <span class="gallery-counter">${state.activeGalleryIdx + 1} / ${product.gallery.length}</span>
+          </div>
+          <div class="gallery-thumbs">
+            ${product.gallery
+              .map(
+                (src, idx) => `
+                <button type="button" class="gallery-thumb ${idx === state.activeGalleryIdx ? "is-active" : ""}" data-thumb="${idx}">
+                  <img src="${src}" alt="缩略图 ${idx + 1}">
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
 
-    <!-- 价格与工艺信息 -->
-    <section class="card card-padded" style="display:flex;flex-direction:column;gap:8px">
-      <div style="display:flex;align-items:baseline;justify-content:space-between">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="price price-lg">¥${finalPrice}</span>
-          <span class="pill pill-secondary">${product.isSpot ? "现货速发" : "接单手作"}</span>
-        </div>
-        <span style="font-size:12px;color:var(--on-surface-variant)">Joy亲手戳制</span>
-      </div>
-      <h1 style="margin:0;font-size:18px">${product.title}</h1>
-      <p style="margin:0;font-size:13px;color:var(--on-surface-variant)">${product.summary}</p>
-      <div class="spec-pills">
-        ${product.specs.map((s) => `<span class="pill pill-soft">${s}</span>`).join("")}
-      </div>
-    </section>
+        <section class="detail-info-col">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span class="featured-label">${product.sizeLabel}</span>
+            ${renderSwatches(product.woolColors)}
+          </div>
+          <h1 style="margin:0;font-family:var(--font-serif);font-size:28px;font-weight:500;letter-spacing:0.06em">${product.title}</h1>
+          ${renderPrice(finalPrice, 26)}
+          <p class="custom-prose">${product.summary}</p>
 
-    <!-- 款式与包装选择 -->
-    <section class="card card-padded">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <h2 style="margin:0;font-size:15px">选择款式与包装</h2>
-        <span style="font-size:12px;color:var(--on-surface-variant)">已选：${selectedOpt.label}</span>
-      </div>
-      <div class="option-grid">
-        ${product.options
-          .map(
-            (opt, idx) => `
-            <button type="button" class="option-btn ${idx === state.activeOptionIdx ? "is-active" : ""}" data-opt="${idx}">
-              ${opt.label}
-            </button>
-          `
-          )
-          .join("")}
-      </div>
-    </section>
+          <div style="padding-top:16px;border-top:1px solid var(--rule)">
+            <div style="display:flex;justify-content:space-between;font-size:13px">
+              <span style="font-weight:500">款式与包装</span>
+              <span style="color:var(--ink-meta)">已选：${selectedOpt.label}</span>
+            </div>
+            <div class="option-grid">
+              ${product.options
+                .map(
+                  (opt, idx) => `
+                  <button type="button" class="option-chip ${idx === state.activeOptionIdx ? "is-active" : ""}" data-opt="${idx}">
+                    ${opt.label}
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
 
-    <!-- 手作温度提示 -->
-    <section class="card-warm notice-box">
-      <span style="color:var(--on-secondary-container);margin-top:2px">${ICONS.sparkle}</span>
-      <div>
-        <h3>手作温度小提示</h3>
-        <p>每只纯手工戳制，会有轻微独一无二的小差异。每一针都藏着温暖心意，拍下后可加 Joy 微信看实物细节图哦。</p>
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <button type="button" class="btn-soft" id="btn-add-cart" style="flex:1">加入购物袋</button>
+            <button type="button" class="btn-primary" id="btn-buy-wechat" style="flex:1.4">加 Joy 微信下单</button>
+          </div>
+
+          <div class="surface-panel" style="padding:18px;margin-top:8px">
+            <p class="colophon-text" style="margin:0">
+              每只玩偶均为纯手工反复戳制，会有轻微独一无二的小差异。拍下后可加 Joy 微信看实物细节图，满意再寄出。
+            </p>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   `;
 
   main.querySelectorAll("[data-thumb]").forEach((btn) => {
@@ -799,18 +655,6 @@ function renderDetail() {
       renderDetail();
     };
   });
-
-  // 底部操作栏
-  const footer = document.getElementById("detail-footer");
-  footer.hidden = false;
-  footer.innerHTML = `
-    <button type="button" class="btn btn-outline" id="btn-add-cart" style="flex:1">
-      加入购物袋
-    </button>
-    <button type="button" class="btn btn-primary" id="btn-buy-wechat" style="flex:1.45">
-      ${ICONS.qr}加Joy微信下单
-    </button>
-  `;
 
   document.getElementById("btn-add-cart").onclick = () => addToCart(product, selectedOpt);
   document.getElementById("btn-buy-wechat").onclick = () => {
@@ -833,12 +677,14 @@ function renderCart() {
   const main = document.getElementById("app-main");
   if (state.cart.length === 0) {
     main.innerHTML = `
-      <div class="card empty-state">
-        <p style="font-size:15px;margin:0;color:var(--on-surface);font-weight:600">购物袋还是空空的~</p>
-        <p style="font-size:12px;margin:0">去首页逛逛软乎乎的小玩偶，或者直接加 Joy 微信来图定制吧！</p>
-        <div style="display:flex;gap:10px;margin-top:6px">
-          <button type="button" class="btn btn-primary" id="btn-go-home">逛逛首页</button>
-          <button type="button" class="btn btn-tonal" id="btn-go-custom">来图定制</button>
+      <div class="container subpage-wrap">
+        <div class="empty-state">
+          <p style="font-size:18px;margin:0;color:var(--pine);font-family:var(--font-serif);font-weight:500">购物袋还是空的</p>
+          <p style="font-size:13.5px;margin:0">去看看本月现做的小玩偶，或者直接预约毛孩子来图定制。</p>
+          <div style="display:flex;gap:14px;margin-top:8px">
+            <button type="button" class="btn-primary" id="btn-go-home">浏览作品</button>
+            <button type="button" class="btn-soft" id="btn-go-custom">来图定制</button>
+          </div>
         </div>
       </div>
     `;
@@ -849,49 +695,48 @@ function renderCart() {
 
   const total = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
   main.innerHTML = `
-    <section style="display:flex;flex-direction:column;gap:10px">
-      ${state.cart
-        .map(
-          (item, idx) => `
-          <article class="card cart-item">
-            <img src="${item.image}" alt="${item.title}" class="cart-thumb">
-            <div class="cart-info">
-              <h3 class="cart-title">${item.title}</h3>
-              <p class="cart-sub">款式：${item.optionLabel}</p>
-              <div class="qty-row">
-                <span class="price price-sm">¥${item.unitPrice * item.qty}</span>
-                <div class="qty-ctrl">
-                  <button type="button" data-dec="${idx}" aria-label="减少">−</button>
-                  <span>${item.qty}</span>
-                  <button type="button" data-inc="${idx}" aria-label="增加">+</button>
+    <div class="container subpage-wrap">
+      <div class="narrow-col">
+        <section>
+          ${state.cart
+            .map(
+              (item, idx) => `
+              <article class="cart-row">
+                <img src="${item.image}" alt="${item.title}" class="cart-thumb">
+                <div style="flex:1;min-width:0">
+                  <h3 class="work-title" style="font-size:16px">${item.title}</h3>
+                  <p style="margin:4px 0 10px;font-size:12.5px;color:var(--ink-body)">款式：${item.optionLabel}</p>
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    ${renderPrice(item.unitPrice * item.qty, 18)}
+                    <div class="qty-ctrl">
+                      <button type="button" data-dec="${idx}" aria-label="减少">−</button>
+                      <span>${item.qty}</span>
+                      <button type="button" data-inc="${idx}" aria-label="增加">+</button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("")}
-    </section>
+              </article>
+            `
+            )
+            .join("")}
+        </section>
 
-    <section class="card card-padded" style="display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;align-items:baseline;justify-content:space-between">
-        <span style="font-weight:600">预估合计（共 ${getCartCount()} 件）</span>
-        <span class="price price-md">¥${total}</span>
+        <section class="surface-panel" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <span style="font-size:14px;color:var(--ink-body)">预估合计（共 ${getCartCount()} 件）</span>
+            ${renderPrice(total, 24)}
+          </div>
+          <button type="button" class="btn-primary btn-full" id="btn-cart-checkout">去加 Joy 微信私聊付款</button>
+        </section>
       </div>
-      <button type="button" class="btn btn-primary btn-full" id="btn-cart-checkout">
-        ${ICONS.qr}去加 Joy 微信私聊付款
-      </button>
-    </section>
+    </div>
   `;
 
   main.querySelectorAll("[data-dec]").forEach((btn) => {
     btn.onclick = () => {
       const idx = Number(btn.dataset.dec);
-      if (state.cart[idx].qty > 1) {
-        state.cart[idx].qty -= 1;
-      } else {
-        state.cart.splice(idx, 1);
-      }
+      if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+      else state.cart.splice(idx, 1);
       saveStorage("joy_cart", state.cart);
       render();
     };
@@ -919,7 +764,7 @@ function renderCheckout() {
       : [
           {
             productId: "caramel-bear",
-            title: "焦糖小熊包包挂件",
+            title: "焦糖小熊挂件",
             optionLabel: "钥匙扣款",
             unitPrice: 68,
             qty: 1,
@@ -934,206 +779,73 @@ function renderCheckout() {
     `\n合计：¥${total}，想确认一下现货/工期并付款~`;
 
   main.innerHTML = `
-    <!-- 1. 订单摘要卡片 -->
-    <section class="card card-padded" style="display:flex;flex-direction:column;gap:12px" aria-label="订单摘要">
-      ${items
-        .map(
-          (item) => `
-          <div style="display:flex;align-items:center;gap:12px">
-            <img src="${item.image}" alt="${item.title}" class="cart-thumb" style="width:60px;height:60px">
-            <div style="flex:1;min-width:0">
-              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
-                <h2 style="margin:0;font-size:15px">${item.title}</h2>
-                <span class="price price-sm">¥${item.unitPrice * item.qty}</span>
+    <div class="container subpage-wrap">
+      <div class="narrow-col">
+        <section class="surface-panel" style="display:flex;flex-direction:column;gap:14px" aria-label="订单摘要">
+          ${items
+            .map(
+              (item) => `
+              <div style="display:flex;align-items:center;gap:14px">
+                <img src="${item.image}" alt="${item.title}" class="cart-thumb" style="width:60px;height:60px">
+                <div style="flex:1;min-width:0">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                    <h2 class="work-title" style="font-size:15.5px">${item.title}</h2>
+                    ${renderPrice(item.unitPrice * item.qty, 17)}
+                  </div>
+                  <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-body)">款式：${item.optionLabel}，数量 ×${item.qty}</p>
+                </div>
               </div>
-              <p style="margin:3px 0 0;font-size:12px;color:var(--on-surface-variant)">款式：${item.optionLabel} · 数量 ×${item.qty}</p>
+            `
+            )
+            .join("")}
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:12px;border-top:1px solid var(--rule)">
+            <span style="font-size:13.5px;color:var(--ink-body)">订单合计</span>
+            ${renderPrice(total, 22)}
+          </div>
+          <button type="button" class="btn-soft btn-full" id="btn-copy-order">一键复制订单信息</button>
+        </section>
+
+        <section class="surface-panel wechat-box" aria-label="添加店主微信">
+          <div style="display:flex;align-items:center;gap:12px">
+            <img src="${SHOP_CONFIG.ownerAvatar}" alt="${SHOP_CONFIG.ownerName}" style="width:46px;height:46px;object-fit:cover">
+            <div style="text-align:left">
+              <h2 style="margin:0;font-family:var(--font-serif);font-size:16px;font-weight:600">${SHOP_CONFIG.ownerName}</h2>
+              <p style="margin:2px 0 0;font-size:12.5px;color:var(--ink-body)">${SHOP_CONFIG.ownerBio}</p>
             </div>
           </div>
-        `
-        )
-        .join("")}
-      <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:8px;border-top:1px dashed var(--outline-variant)">
-        <span style="font-size:13px;color:var(--on-surface-variant)">订单合计</span>
-        <span class="price price-md">¥${total}</span>
-      </div>
-      <button type="button" class="btn btn-tonal btn-full" id="btn-copy-order">
-        ${ICONS.copy}一键复制订单信息
-      </button>
-    </section>
 
-    <!-- 2. 添加店主微信付款卡片 -->
-    <section class="card wechat-card" aria-label="添加店主微信">
-      <div class="owner-row">
-        <img src="${SHOP_CONFIG.ownerAvatar}" alt="${SHOP_CONFIG.ownerName}" class="owner-avatar">
-        <div style="text-align:left">
-          <h2 style="margin:0;font-size:15px">${SHOP_CONFIG.ownerName}</h2>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--on-surface-variant)">${SHOP_CONFIG.ownerBio}</p>
-        </div>
-      </div>
+          <div class="qr-frame">
+            <img src="${SHOP_CONFIG.wechatQrImage}" alt="Joy微信二维码">
+          </div>
 
-      <div class="qr-frame">
-        <img src="${SHOP_CONFIG.wechatQrImage}" alt="Joy微信二维码">
-      </div>
+          <p style="margin:0;font-size:13.5px;font-weight:500;color:var(--pine)">长按保存二维码，微信扫一扫添加 Joy</p>
 
-      <p class="qr-caption">长按保存二维码 · 微信扫一扫添加Joy</p>
-
-      <div class="copy-row">
-        <div>
-          <span class="copy-label">微信号</span>
-          <span class="copy-value">${SHOP_CONFIG.wechatId}</span>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-copy-wx-checkout">
-          ${ICONS.copy}一键复制微信号
-        </button>
+          <div class="copy-strip">
+            <div>
+              <span style="display:block;font-size:12px;color:var(--ink-meta)">微信号</span>
+              <span class="colophon-wx-id">${SHOP_CONFIG.wechatId}</span>
+            </div>
+            <button type="button" class="btn-primary" id="btn-copy-wx-checkout" style="height:36px;padding:0 18px;font-size:12.5px">复制微信号</button>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <!-- 3. 温柔下单 3 步走 -->
-    <section class="card-soft" aria-label="下单流程指引">
-      <h2 style="margin:0;font-size:15px">温柔下单 3 步走</h2>
-      <div class="step-list">
-        <div class="step-item">
-          <span class="step-num">1</span>
-          <p>点击上方复制订单，并扫码或搜索微信号添加 Joy 好友</p>
-        </div>
-        <div class="step-item">
-          <span class="step-num">2</span>
-          <p>私聊粘贴订单信息或宠物照片，确认细节与发货时间</p>
-        </div>
-        <div class="step-item">
-          <span class="step-num">3</span>
-          <p>微信转账完成付款，Joy 开始为你手工戳制并发送实拍进度图</p>
-        </div>
-      </div>
-      <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid var(--outline-variant);font-size:12px;color:var(--on-surface-variant)">
-        ♥ 独立手作小店坚持 1 对 1 沟通，制作完成后会先发实拍图给你确认，满意再寄出。
-      </p>
-    </section>
+    </div>
   `;
 
   document.getElementById("btn-copy-order").onclick = () =>
-    copyText(orderSummaryText, "订单信息已复制！添加微信后直接粘贴发给 Joy 即可~");
+    copyText(orderSummaryText, "订单信息已复制，添加微信后直接粘贴即可");
   document.getElementById("btn-copy-wx-checkout").onclick = () =>
-    copyText(SHOP_CONFIG.wechatId, `微信号 ${SHOP_CONFIG.wechatId} 已复制~`);
-}
-
-function renderProfile() {
-  const main = document.getElementById("app-main");
-  const likedProducts = PRODUCTS.filter((p) => state.likes.includes(p.id));
-
-  main.innerHTML = `
-    <section class="card card-padded" style="display:flex;align-items:center;gap:12px">
-      <img src="${SHOP_CONFIG.ownerAvatar}" alt="${SHOP_CONFIG.ownerName}" class="owner-avatar" style="width:54px;height:54px">
-      <div style="flex:1">
-        <h2 style="margin:0;font-size:16px">${SHOP_CONFIG.shopName}</h2>
-        <p style="margin:3px 0 0;font-size:12px;color:var(--on-surface-variant)">微信号：${SHOP_CONFIG.wechatId} · 欢迎来小红书/淘宝/微信找我玩</p>
-      </div>
-    </section>
-
-    <section style="display:flex;flex-direction:column;gap:10px">
-      <h2 style="margin:0;font-size:15px">我喜欢的手作（${likedProducts.length}）</h2>
-      ${
-        likedProducts.length === 0
-          ? `<div class="card empty-state"><p style="margin:0">还没有点亮红心哦，去首页收藏喜欢的小玩偶吧~</p></div>`
-          : likedProducts
-              .map(
-                (p) => `
-                <article class="card cart-item" data-product-id="${p.id}" style="cursor:pointer">
-                  <img src="${p.image}" alt="${p.title}" class="cart-thumb">
-                  <div class="cart-info">
-                    <h3 class="cart-title">${p.title}</h3>
-                    <p class="cart-sub">${p.summary}</p>
-                    <span class="price price-sm">¥${p.price}</span>
-                  </div>
-                </article>
-              `
-              )
-              .join("")
-      }
-    </section>
-
-    <section class="card-soft">
-      <h2 style="margin:0 0 8px;font-size:15px">羊毛毡养护小贴士</h2>
-      <p style="margin:0;font-size:12px;color:var(--on-surface-variant);line-height:1.7">
-        1. 羊毛毡请勿用力揉搓或水洗，表面浮毛用小剪刀轻轻修剪即可焕然一新。<br>
-        2. 随身挂件不佩戴时可放进附赠的防尘袋里保存。<br>
-        3. 有任何售后或修补需求，随时微信私聊 Joy 免费指导维护哦~
-      </p>
-    </section>
-  `;
-
-  main.querySelectorAll("[data-product-id]").forEach((card) => {
-    card.onclick = () => navigate("detail", { productId: card.dataset.productId });
-  });
-}
-
-function renderBottomNav() {
-  const nav = document.getElementById("bottom-nav");
-  const detailFooter = document.getElementById("detail-footer");
-
-  if (state.view === "detail" || state.view === "checkout") {
-    nav.hidden = true;
-    if (state.view === "checkout") detailFooter.hidden = true;
-    return;
-  }
-
-  detailFooter.hidden = true;
-  nav.hidden = false;
-
-  const cartCount = getCartCount();
-  const tabs = [
-    { id: "home", label: "首页", icon: ICONS.home },
-    { id: "category", label: "分类", icon: ICONS.category },
-    { id: "custom", label: "定制", icon: ICONS.paw },
-    { id: "cart", label: "购物车", icon: ICONS.bag, badge: cartCount },
-    { id: "profile", label: "我的", icon: ICONS.user }
-  ];
-
-  nav.innerHTML = tabs
-    .map(
-      (t) => `
-      <button type="button" class="nav-item ${state.view === t.id ? "is-active" : ""}" data-tab="${t.id}">
-        ${t.icon}
-        <span>${t.label}</span>
-        ${t.badge ? `<span class="nav-badge">${t.badge}</span>` : ""}
-      </button>
-    `
-    )
-    .join("");
-
-  nav.querySelectorAll("[data-tab]").forEach((btn) => {
-    btn.onclick = () => navigate(btn.dataset.tab);
-  });
+    copyText(SHOP_CONFIG.wechatId, `微信号 ${SHOP_CONFIG.wechatId} 已复制`);
 }
 
 function render() {
   renderHeader();
   if (state.view === "home") renderHome();
-  else if (state.view === "category") renderCategory();
   else if (state.view === "custom") renderCustom();
   else if (state.view === "cart") renderCart();
-  else if (state.view === "profile") renderProfile();
   else if (state.view === "detail") renderDetail();
   else if (state.view === "checkout") renderCheckout();
-  renderBottomNav();
 }
-
-/* 搜索框实时绑定 */
-const searchInput = document.getElementById("search-input");
-const searchClear = document.getElementById("search-clear");
-
-searchInput.addEventListener("input", () => {
-  state.searchQuery = searchInput.value;
-  searchClear.hidden = !state.searchQuery;
-  if (state.view === "home") renderHome();
-});
-
-searchClear.addEventListener("click", () => {
-  state.searchQuery = "";
-  searchInput.value = "";
-  searchClear.hidden = true;
-  if (state.view === "home") renderHome();
-});
 
 /* 初始化 */
 render();

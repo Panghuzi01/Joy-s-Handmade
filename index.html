@@ -3,42 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Joy的手作工坊 — 温柔手作羊毛毡</title>
+  <title>Joy 的手作工坊 — 独立羊毛毡手作</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=EB+Garamond:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./样式.css">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 顶部栏（由脚本根据当前页面动态渲染） -->
-    <header id="app-header" class="app-header"></header>
-
-    <!-- 搜索抽屉 -->
-    <div id="search-bar" class="search-drawer" hidden>
-      <div class="search-input-wrap">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
-        </svg>
-        <input id="search-input" type="search" placeholder="搜索小熊、兔兔、挂件、宠物定制..." autocomplete="off">
-        <button id="search-clear" type="button" class="text-btn" hidden>清除</button>
-      </div>
-    </div>
-
-    <!-- 主内容区 -->
-    <main id="app-main" class="app-main"></main>
-
-    <!-- 底部操作栏（商品详情页专用） -->
-    <footer id="detail-footer" class="detail-footer" hidden></footer>
-
-    <!-- 底部主导航栏 -->
-    <nav id="bottom-nav" class="bottom-nav" aria-label="底部导航"></nav>
-
-    <!-- 轻提示 Toast -->
+  <div class="site-canvas">
+    <header id="app-header" class="site-header"></header>
+    <main id="app-main" class="site-main"></main>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </div>
-
   <script src="./店铺数据与交互.js"></script>
 </body>
 </html>
