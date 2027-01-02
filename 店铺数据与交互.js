@@ -323,7 +323,7 @@ function renderHome() {
     <!-- 2. 全出血本月主推：焦糖小熊挂件 -->
     <section class="hero-section" id="hero-card" aria-label="本月主推作品">
       <div class="hero-bleed-frame">
-        <img src="${hero.image}" alt="${hero.title}">
+        <img src="${hero.image}" alt="${hero.title}" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-caption">
         <div class="meta-split-row">
@@ -350,7 +350,7 @@ function renderHome() {
         <!-- 主图版：草莓兔兔摆件 -->
         <article class="plate-card" data-product-id="${bunny.id}">
           <div class="plate-photo ratio-bunny">
-            <img src="${bunny.image}" alt="${bunny.title}" loading="lazy">
+            <img src="${bunny.image}" alt="${bunny.title}" loading="lazy" decoding="async">
           </div>
           <div class="plate-head">
             <h3 class="plate-title">${bunny.title}</h3>
@@ -367,7 +367,7 @@ function renderHome() {
         <div class="plate-duo-grid">
           <article class="plate-card" data-product-id="${cat.id}">
             <div class="plate-photo ratio-duo">
-              <img src="${cat.image}" alt="${cat.title}" loading="lazy">
+              <img src="${cat.image}" alt="${cat.title}" loading="lazy" decoding="async">
             </div>
             <h3 class="plate-title">${cat.title}</h3>
             <p class="plate-desc">${cat.note}</p>
@@ -379,7 +379,7 @@ function renderHome() {
 
           <article class="plate-card" data-product-id="${corgi.id}">
             <div class="plate-photo ratio-duo">
-              <img src="${corgi.image}" alt="${corgi.title}" loading="lazy">
+              <img src="${corgi.image}" alt="${corgi.title}" loading="lazy" decoding="async">
             </div>
             <h3 class="plate-title">${corgi.title}</h3>
             <p class="plate-desc">${corgi.note}</p>
@@ -393,7 +393,7 @@ function renderHome() {
         <!-- 宽幅图版：奶油小羊耳机套 -->
         <article class="plate-card" data-product-id="${sheep.id}">
           <div class="plate-photo ratio-wide">
-            <img src="${sheep.image}" alt="${sheep.title}" loading="lazy">
+            <img src="${sheep.image}" alt="${sheep.title}" loading="lazy" decoding="async">
           </div>
           <div class="plate-head">
             <h3 class="plate-title">${sheep.title}</h3>
@@ -417,7 +417,7 @@ function renderHome() {
       <h2 class="custom-band-title">毛孩子来图定制</h2>
 
       <div class="custom-photo-frame">
-        <img src="./素材/定制对照实拍.jpg" alt="真实柴犬照片与手工羊毛毡成品对照实拍" loading="lazy">
+        <img src="./素材/定制对照实拍.jpg" alt="真实柴犬照片与手工羊毛毡成品对照实拍" loading="lazy" decoding="async">
       </div>
 
       <div class="custom-two-col">
@@ -835,6 +835,16 @@ function renderCheckout() {
 /* =========================================================
    总渲染入口
    ========================================================= */
+function initSmoothImages(root) {
+  root.querySelectorAll("img").forEach((img) => {
+    if (img.complete && img.naturalWidth > 0) return;
+    img.classList.add("img-fade");
+    const reveal = () => img.classList.add("is-loaded");
+    img.addEventListener("load", reveal, { once: true });
+    img.addEventListener("error", reveal, { once: true });
+  });
+}
+
 function render() {
   const main = document.getElementById("app-main");
   const footerHost = document.getElementById("detail-footer-host");
@@ -848,6 +858,8 @@ function render() {
   else if (state.view === "custom") renderCustom();
   else if (state.view === "cart") renderCart();
   else if (state.view === "checkout") renderCheckout();
+
+  initSmoothImages(main);
 }
 
 render();

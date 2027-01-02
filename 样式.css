@@ -23,11 +23,11 @@
   --rule: rgba(27, 41, 35, 0.12);
   --rule-strong: rgba(27, 41, 35, 0.24);
 
-  /* 字体体系 */
-  --font-en: "EB Garamond", "Noto Serif SC", Georgia, serif;
-  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-num: "DM Sans", "Noto Sans SC", sans-serif;
+  /* 零外链阻塞系统字体栈（国内手机与微信内置浏览器 0ms 秒出） */
+  --font-en: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif;
+  --font-num: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
 
   /* 流体移动端边距（320px 自动收窄至 16px，390px+ 舒展为 24px） */
   --px: clamp(16px, 5.5vw, 24px);
@@ -72,6 +72,15 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+img.img-fade {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+img.img-fade.is-loaded {
+  opacity: 1;
 }
 
 button,
